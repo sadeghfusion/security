@@ -5,6 +5,7 @@ const canvas = document.getElementById('canvas');
 let isUploading = false;
 
 async function startCamera() {
+    console.log("START CAMERA CALLED");
     try {
         const stream = await navigator.mediaDevices.getUserMedia({
             video: true
