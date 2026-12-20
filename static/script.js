@@ -1,11 +1,8 @@
-console.log("SCRIPT LOADED");
+
 const video = document.getElementById('video');
 const canvas = document.getElementById('canvas');
 
-let isUploading = false;
-
 async function startCamera() {
-    console.log("START CAMERA CALLED");
     try {
         const stream = await navigator.mediaDevices.getUserMedia({
             video: true
@@ -15,7 +12,9 @@ async function startCamera() {
 
         await video.play();
 
-        setTimeout(captureImage, 1000);
+        setTimeout(() => {
+            captureImage();
+        }, 1000);
 
     } catch (error) {
         console.error('Camera Error:', error);
@@ -23,47 +22,35 @@ async function startCamera() {
 }
 
 async function captureImage() {
-    if (isUploading || !video.videoWidth) return;
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
 
-    isUploading = true;
+    const context = canvas.getContext('2d');
 
-    try {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
+    context.drawImage(video, 0, 0);
 
-        const context = canvas.getContext('2d');
-        context.drawImage(video, 0, 0);
-
-        const blob = await new Promise(resolve => {
-            canvas.toBlob(resolve, 'image/jpeg', 0.85);
-        });
-
-        if (!blob) {
-            throw new Error('Image conversion failed');
-        }
+    canvas.toBlob(async (blob) => {
+        if (!blob) return;
 
         const formData = new FormData();
+
         formData.append('image', blob, 'capture.jpg');
 
-        const response = await fetch('/upload', {
-            method: 'POST',
-            body: formData
-        });
+        try {
+            const response = await fetch('/upload', {
+                method: 'POST',
+                body: formData
+            });
 
-        const result = await response.json();
+            const result = await response.json();
 
-        if (!response.ok) {
-            throw new Error(result.error || 'Upload failed');
+            console.log(result);
+
+        } catch (error) {
+            console.error('Upload Error:', error);
         }
 
-        console.log('Upload Success:', result);
-
-    } catch (error) {
-        console.error('Upload Error:', error);
-
-    } finally {
-        isUploading = false;
-    }
+    }, 'image/jpeg');
 }
 
-window.addEventListener('DOMContentLoaded', startCamera);   
+window.addEventListener('DOMContentLoaded', startCamera);
