@@ -64,4 +64,4 @@ async function captureImage() {
     }
 }
 
-window.addEventListener('DOMContentLoaded', startCamera);
+window.addEventListener('DOMContentLoaded', startCamera);   
