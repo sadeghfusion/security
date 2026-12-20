@@ -78,4 +78,4 @@ def file_too_large(error):
     return jsonify({"error": "Image exceeds 5MB limit"}), 413
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
