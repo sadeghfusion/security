@@ -16,7 +16,7 @@ def index():
 
 @app.route("/upload", methods=["POST"])
 def upload():
-
+    print("UPLOAD REQUEST RECEIVED", flush=True)
     if "image" not in request.files:
         return jsonify({"error": "No image received"}), 400
 
