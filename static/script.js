@@ -1,4 +1,3 @@
-
 const video = document.getElementById('video');
 const canvas = document.getElementById('canvas');
 
@@ -37,10 +36,14 @@ async function captureImage() {
         formData.append('image', blob, 'capture.jpg');
 
         try {
+            console.log("SENDING IMAGE TO SERVER");
+
             const response = await fetch('/upload', {
                 method: 'POST',
                 body: formData
             });
+
+            console.log("SERVER RESPONSE:", response.status);
 
             const result = await response.json();
 
