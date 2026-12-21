@@ -13,6 +13,10 @@ IMAGEKIT_URL = "https://upload.imagekit.io/api/v1/files/upload"
 def index():
     return render_template("index.html")
 
+@app.route("/health")
+def health():
+    return "FLASK IS WORKING", 200
+
 
 @app.route("/upload", methods=["POST"])
 def upload():
